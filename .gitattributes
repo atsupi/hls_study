@@ -1,0 +1,19 @@
+# 1. ヘッダファイル(.h)がC++に誤判定されるのを防ぎ、Cとして固定
+*.h linguist-language=C
+
+# 2. HLSツール(Vitis/Vivado HLS等)の生成ディレクトリ・ビルド成果物を除外
+**/solution*/** linguist-generated=true
+**/hls_prj/** linguist-generated=true
+**/*.prj/** linguist-generated=true
+**/build/** linguist-generated=true
+**/out/** linguist-generated=true
+
+# 3. 制御用Tcl・シェルスクリプト・Makefileを言語比率の分母から除外
+*.tcl linguist-detectable=false
+*.sh linguist-detectable=false
+Makefile linguist-detectable=false
+*.mk linguist-detectable=false
+
+# 4. (任意) テストベンチ用のC++ファイルを統計から外してCを100%にする場合はコメント解除
+# *_tb.cpp linguist-detectable=false
+# tb_*.cpp linguist-detectable=false
